@@ -330,6 +330,10 @@ main {
     font-size: 1.05rem;
 }
 
+.formulaP {
+    text-align: center;
+}
+
 .lesson-article ul, .lesson-article ol {
     margin: 12px 0 18px 24px;
     color: #334155;
