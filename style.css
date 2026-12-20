@@ -112,10 +112,10 @@ main {
 .chemistry-color { border-color: #8b5cf6; }
 .biology-color { border-color: #10b981; }
 
-/* Сетка карточек на главной */
+/* Сетка карточек на главной (minmax 260px держит 3 карточки ровно в ряд) */
 .cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 24px;
 }
 
@@ -278,32 +278,12 @@ main {
     color: #64748b;
 }
 
-.topic-meta {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-left: 16px;
-    flex-shrink: 0;
-}
-
-.status-pill {
-    font-size: 0.8rem;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 20px;
-    background-color: #dcfce7;
-    color: #166534;
-}
-
-.status-pill.soon {
-    background-color: #f1f5f9;
-    color: #64748b;
-}
-
 .topic-arrow {
     color: #3b82f6;
     font-weight: 700;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
+    margin-left: 16px;
+    flex-shrink: 0;
 }
 
 .topic-arrow.chemistry-arrow { color: #8b5cf6; }
@@ -448,11 +428,5 @@ main {
     }
     .topic-item {
         padding: 14px 16px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-    .topic-meta {
-        margin-left: 54px;
     }
 }
