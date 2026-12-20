@@ -203,7 +203,7 @@ main {
     background-color: #f1f5f9;
 }
 
-/* Страница курса: Список тем (2-й уровень иерархии) */
+/* Страница курса: Список тем */
 .course-header-box {
     background-color: #ffffff;
     border-radius: 12px;
@@ -301,7 +301,7 @@ main {
 .topic-arrow.chemistry-arrow { color: #8b5cf6; }
 .topic-arrow.biology-arrow { color: #10b981; }
 
-/* Страница конкретной темы / урока (3-й уровень иерархии) */
+/* Страница конкретной темы / урока */
 .lesson-article {
     background-color: #ffffff;
     border-radius: 12px;
@@ -328,10 +328,6 @@ main {
     margin-bottom: 14px;
     color: #334155;
     font-size: 1.05rem;
-}
-
-.formulaP {
-    text-align: center;
 }
 
 .lesson-article ul, .lesson-article ol {
@@ -378,6 +374,13 @@ main {
     text-align: left;
     max-width: 550px;
     margin: 0 auto;
+}
+
+.formulaP {
+    font-size: 1rem;
+    color: #1d4ed8;
+    margin-bottom: 10px;
+    text-align: center;
 }
 
 .life-example {
