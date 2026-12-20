@@ -1,3 +1,4 @@
+/* Базовые настройки */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -12,7 +13,7 @@ body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     background-color: #f4f7f9;
     color: #2c3e50;
-    line-height: 1.6;
+    line-height: 1.65;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -20,7 +21,6 @@ body {
 
 main {
     flex: 1;
-    width: 100%;
 }
 
 .container {
@@ -29,6 +29,7 @@ main {
     padding: 0 20px;
 }
 
+/* Шапка сайта */
 .header {
     background-color: #1e293b;
     color: #ffffff;
@@ -46,6 +47,7 @@ main {
     font-size: 1.1rem;
 }
 
+/* Навигация */
 .nav {
     background-color: #ffffff;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
@@ -73,6 +75,28 @@ main {
     color: #2563eb;
 }
 
+/* Хлебные крошки */
+.breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 24px 0 16px;
+    font-size: 0.95rem;
+    color: #64748b;
+}
+
+.breadcrumbs a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+/* Секции предметов на главной */
 .subject-section {
     margin: 50px 0;
 }
@@ -88,6 +112,7 @@ main {
 .chemistry-color { border-color: #8b5cf6; }
 .biology-color { border-color: #10b981; }
 
+/* Сетка карточек на главной */
 .cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -134,15 +159,17 @@ main {
     margin-bottom: 20px;
 }
 
+/* Кнопки */
 .btn {
-    display: block;
+    display: inline-block;
     text-align: center;
     text-decoration: none;
-    padding: 10px 16px;
+    padding: 10px 18px;
     border-radius: 6px;
-    font-size: 0.95rem;
     font-weight: 600;
+    font-size: 0.95rem;
     color: #ffffff;
+    background-color: #334155;
     transition: opacity 0.2s;
 }
 
@@ -153,45 +180,259 @@ main {
 .btn-physics { background-color: #3b82f6; }
 .btn-chemistry { background-color: #8b5cf6; }
 .btn-biology { background-color: #10b981; }
-.btn-back {
-    display: inline-block;
-    background-color: #334155;
-    margin-top: 20px;
+
+.btn-outline {
+    background-color: transparent;
+    color: #334155;
+    border: 1px solid #cbd5e1;
 }
 
-.course-box {
+.btn-outline:hover {
+    background-color: #f1f5f9;
+}
+
+/* Страница курса: Список тем (2-й уровень иерархии) */
+.course-header-box {
     background-color: #ffffff;
     border-radius: 12px;
-    padding: 50px 30px;
-    margin: 50px auto;
-    max-width: 700px;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    border-top: 6px solid #cbd5e1;
+    padding: 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+    border-top: 5px solid #3b82f6;
 }
 
-.course-box.physics-border { border-top-color: #3b82f6; }
-.course-box.chemistry-border { border-top-color: #8b5cf6; }
-.course-box.biology-border { border-top-color: #10b981; }
+.course-header-box.chemistry-border { border-top-color: #8b5cf6; }
+.course-header-box.biology-border { border-top-color: #10b981; }
 
-.course-box h2 {
-    font-size: 1.8rem;
+.course-header-box h2 {
+    font-size: 1.7rem;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.course-header-box p {
+    color: #64748b;
+    font-size: 1rem;
+}
+
+.topics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 35px;
+}
+
+.topic-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ffffff;
+    padding: 18px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+    border-left: 4px solid #3b82f6;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.topic-item:hover {
+    transform: translateX(6px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.07);
+}
+
+.topic-item.chemistry-item { border-left-color: #8b5cf6; }
+.topic-item.biology-item { border-left-color: #10b981; }
+
+.topic-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.topic-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #eff6ff;
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.topic-num.chemistry-num { background-color: #f5f3ff; color: #7c3aed; }
+.topic-num.biology-num { background-color: #ecfdf5; color: #059669; }
+
+.topic-text h3 {
+    font-size: 1.15rem;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.topic-text p {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.topic-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: 16px;
+    flex-shrink: 0;
+}
+
+.status-pill {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status-pill.soon {
+    background-color: #f1f5f9;
+    color: #64748b;
+}
+
+.topic-arrow {
+    color: #3b82f6;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.topic-arrow.chemistry-arrow { color: #8b5cf6; }
+.topic-arrow.biology-arrow { color: #10b981; }
+
+/* Страница конкретной темы / урока (3-й уровень иерархии) */
+.lesson-article {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 36px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.lesson-article h2 {
+    font-size: 1.85rem;
     color: #0f172a;
     margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #f1f5f9;
 }
 
-.dev-notice {
-    display: inline-block;
-    background-color: #fef3c7;
-    color: #92400e;
-    border: 1px solid #fde68a;
-    padding: 12px 24px;
+.lesson-article h3 {
+    font-size: 1.35rem;
+    color: #1e293b;
+    margin: 26px 0 12px;
+}
+
+.lesson-article p {
+    margin-bottom: 14px;
+    color: #334155;
+    font-size: 1.05rem;
+}
+
+.lesson-article ul, .lesson-article ol {
+    margin: 12px 0 18px 24px;
+    color: #334155;
+}
+
+.lesson-article li {
+    margin-bottom: 8px;
+}
+
+.definition-box {
+    background-color: #f8fafc;
+    border-left: 4px solid #3b82f6;
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+    margin: 18px 0;
+}
+
+.definition-box strong {
+    color: #1e40af;
+}
+
+.formula-card {
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.formula-math {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #1d4ed8;
+    font-family: "Courier New", Courier, monospace;
+    margin-bottom: 10px;
+}
+
+.formula-desc {
+    font-size: 0.95rem;
+    color: #475569;
+    text-align: left;
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+.life-example {
+    background-color: #fefce8;
+    border: 1px solid #fde047;
+    border-left: 5px solid #eab308;
     border-radius: 8px;
-    font-size: 1.15rem;
-    font-weight: 600;
-    margin: 15px 0 25px;
+    padding: 20px 24px;
+    margin: 26px 0;
 }
 
+.life-example-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #854d0e;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Заготовка урока в разработке (3-й уровень для будущих тем) */
+.dev-box {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.dev-box h3 {
+    margin: 0 0 8px;
+    color: #334155;
+    font-size: 1.3rem;
+}
+
+.dev-box p {
+    color: #64748b;
+    margin: 0;
+}
+
+.lesson-nav {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Подвал */
 .footer {
     background-color: #1e293b;
     color: #94a3b8;
@@ -199,4 +440,19 @@ main {
     padding: 24px 0;
     margin-top: 60px;
     font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+    .lesson-article {
+        padding: 22px 18px;
+    }
+    .topic-item {
+        padding: 14px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .topic-meta {
+        margin-left: 54px;
+    }
 }
