@@ -176,11 +176,6 @@ main {
     font-size: 0.95rem;
     color: #ffffff;
     background-color: #334155;
-    transition: opacity 0.2s;
-}
-
-.btn:hover {
-    opacity: 0.9;
 }
 
 .btn-physics { background-color: #3b82f6; }
@@ -239,12 +234,6 @@ main {
     color: inherit;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
     border-left: 4px solid #3b82f6;
-    transition: transform 0.15s, box-shadow 0.15s;
-}
-
-.topic-item:hover {
-    transform: translateX(6px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.07);
 }
 
 .topic-item.chemistry-item { border-left-color: #8b5cf6; }
